@@ -7,6 +7,8 @@ keeps their own companies and applications, every status change is recorded as h
 upcoming deadlines are emailed daily, and a stats endpoint shows how far applications get
 and how long each stage takes.
 
+**Live demo:** https://internship-tracker-68445975cbfa.herokuapp.com/
+
 Java 21, Spring Boot 4.1, PostgreSQL 17, Flyway, Spring Security with JWT, Gradle,
 Testcontainers, Docker.
 
