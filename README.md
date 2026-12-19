@@ -80,8 +80,9 @@ Set `SPRING_PROFILES_ACTIVE=prod` and provide:
 | `APP_BASE_URL` | The app's public address, used in links sent by email |
 
 The app refuses to start if any of these are missing. The prod profile turns off the API
-documentation and trusts the hosting platform's `X-Forwarded-*` headers. `/actuator/health`
-is public and returns only `UP` or `DOWN`, for the platform's health checks.
+documentation, redirects `http` to `https` and trusts the hosting platform's `X-Forwarded-*`
+headers. `/actuator/health` is public and returns only `UP` or `DOWN`, for the platform's
+health checks.
 
 ### Tests
 
@@ -306,7 +307,7 @@ compilers, build tools and source code. It runs as a non-root user.
 
 ### Testing
 
-172 tests across three levels, covering 98% of lines (JaCoCo report in
+173 tests across three levels, covering 98% of lines (JaCoCo report in
 `build/reports/jacoco/test/html` after a build):
 
 - **Domain tests** with no framework, for rules that live in the entities, such as recording

@@ -25,5 +25,6 @@ springdoc:
 
 app:
   base-url: ${APP_BASE_URL}
+  require-https: true
   reminders:
     from: ${MAIL_FROM}

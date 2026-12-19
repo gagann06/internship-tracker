@@ -29,6 +29,7 @@ management:
 
 app:
   base-url: ${APP_BASE_URL:http://localhost:8080}
+  require-https: false
   verification:
     expiry: 24h
   password-reset:

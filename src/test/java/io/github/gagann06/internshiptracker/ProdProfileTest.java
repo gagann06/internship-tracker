@@ -11,7 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 
-/** The prod profile starts with its required mail settings supplied and hides the API documentation. */
+/** The prod profile starts with its required settings supplied, hides the API documentation and insists on https. */
 @Import(TestcontainersConfiguration.class)
 @SpringBootTest(properties = {
         "MAIL_HOST=smtp.example.com",
@@ -28,17 +28,24 @@ class ProdProfileTest {
 
     @Test
     void apiDocumentationIsSwitchedOff() {
-        assertThat(mvc.get().uri("/v3/api-docs")).hasStatus(HttpStatus.NOT_FOUND);
-        assertThat(mvc.get().uri("/swagger-ui/index.html")).hasStatus(HttpStatus.NOT_FOUND);
+        assertThat(mvc.get().uri("https://localhost/v3/api-docs")).hasStatus(HttpStatus.NOT_FOUND);
+        assertThat(mvc.get().uri("https://localhost/swagger-ui/index.html")).hasStatus(HttpStatus.NOT_FOUND);
     }
 
     @Test
     void healthStillWorks() {
-        assertThat(mvc.get().uri("/actuator/health")).hasStatusOk();
+        assertThat(mvc.get().uri("https://localhost/actuator/health")).hasStatusOk();
     }
 
     @Test
     void theApiStillNeedsAToken() {
-        assertThat(mvc.get().uri("/api/applications")).hasStatus(HttpStatus.UNAUTHORIZED);
+        assertThat(mvc.get().uri("https://localhost/api/applications")).hasStatus(HttpStatus.UNAUTHORIZED);
+    }
+
+    @Test
+    void plainHttpIsRedirectedToHttps() {
+        assertThat(mvc.get().uri("/"))
+                .hasStatus(HttpStatus.FOUND)
+                .hasRedirectedUrl("https://localhost/");
     }
 }
